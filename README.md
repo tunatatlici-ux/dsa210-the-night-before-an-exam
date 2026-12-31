@@ -1,6 +1,6 @@
 # The Night Before an Exam
 
-Tuna Tatlıcı · DSA210 · Sabancı University
+Tuna Tatlıcı DSA210 Project Sabancı University
 
 [View my final presentation (PDF)](Tuna_DSA210_project.pdf)
 
