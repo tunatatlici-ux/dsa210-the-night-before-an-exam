@@ -2,7 +2,7 @@
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import confusion_matrix, brier_score_loss
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
 
 # 1. Match sleep and heart rate records by date
 sleep = pd.read_excel("DSA210_Exam_Calendar_Clean.xlsx", sheet_name="Nightly_Data")
@@ -43,13 +43,16 @@ model.fit(train, y.iloc[:cut])
 
 actual = y.iloc[cut:]
 predicted = model.predict(test)
-probability = model.predict_proba(test)[:, 1]
-# The baseline gives every test night the training exam rate.
-baseline = [y.iloc[:cut].mean()] * len(actual)
+
 print("Training nights:", cut, "Exam nights:", y.iloc[:cut].sum())
 print("Test nights:", len(actual), "Exam nights:", actual.sum())
 print("Confusion matrix (rows = actual, columns = predicted, 0 first)")
 print(confusion_matrix(actual, predicted, labels=[0, 1]))
-print("Brier score (lower is better)")
-print("Model:", round(brier_score_loss(actual, probability), 4))
-print("Baseline:", round(brier_score_loss(actual, baseline), 4))
+print("Accuracy:", round(accuracy_score(actual, predicted) * 100, 2), "%")
+print("Precision:", round(precision_score(actual, predicted, zero_division=0) * 100, 2), "%")
+print("Recall:", round(recall_score(actual, predicted) * 100, 2), "%")
+print("F1 score:", round(f1_score(actual, predicted) * 100, 2), "%")
+
+# Compare with always guessing no exam.
+baseline = [0] * len(actual)
+print("Baseline accuracy:", round(accuracy_score(actual, baseline) * 100, 2), "%")

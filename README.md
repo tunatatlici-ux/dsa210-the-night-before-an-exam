@@ -71,9 +71,13 @@ Enter your average heart rate for the **six hours before sleep**, then the times
 
 The notebook uses one hour of heart rate data. For this script, I needed at least one reading in each of the six hours before sleep. That left 180 nights, including 21 before exams.
 
-I trained a separate copy of the model on the first 144 nights and tested it on the last 36. At the usual 50% cutoff, it found **1 of 3 exam nights**, missed 2 and gave no false alarms. Always guessing “no exam” would have gotten 33 nights right. My model got 34 right.
+I trained the model on the first 144 nights and tested it on the last 36. I used a 50% cutoff to decide whether to count a night as an exam night.
 
-I also checked how close the probabilities were to the actual results. The Brier score was **0.0476** for the model and **0.0781** for a baseline that always predicted the training exam rate (12.5%). Lower is better. With only three exams in the test set, I’d treat the percentages as rough estimates.
+| Accuracy | Precision | Recall | F1 score |
+|---:|---:|---:|---:|
+| 94.44% | 100% | 33.33% | 50% |
+
+The model got 34 of 36 nights right. I could have gotten 33 right just by guessing “no exam” every time. The model predicted an exam only once, and it was right. That explains the 100% precision. It still missed two of the three exam nights, so I’d want to try it again with more exams.
 
 Run [evaluate_predictor.py](evaluate_predictor.py) with `python evaluate_predictor.py` in the same folder to repeat the test. The interactive demo uses all 180 nights.
 
